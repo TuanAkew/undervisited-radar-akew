@@ -2,7 +2,8 @@
 """Undervisited Radar forecaster.
 
 Logistic model fitted on the 12 public practice snapshots (leave-one-
-snapshot-out mean score ~0.65 with the empty-week gate). Features capture
+snapshot-out mean score 0.647 with the empty-week gate; 12 of 13 dev
+examples pass their bar). Features capture
 recent level, robust growth slope, spike/fade shape, staying power
 (favorites share, session length), headroom to 100k visits, a 30-day
 growth projection, and platform-wide week kind (median established-game
