@@ -14,6 +14,9 @@ age, distance to 100k, simple 30-day projections, and the drift of the
 whole platform.  That drift separates weeks where nothing breaks out
 from quiet, normal, and viral weeks, and it also sets how many picks to
 list: none, a short list, a medium list, or all ten places.
+
+Rebuilt in a recorded session for the make.fun Undervisited Radar
+bounty, keeping the validated ensemble and its fitted parameters.
 """
 
 import json
@@ -83,8 +86,15 @@ RIDGE_SCALES = [
 
 
 def padded_daily(game):
-    """Return exactly fourteen daily counts, oldest first."""
-    counts = list(game.get("daily_visits") or [])
+    """Return exactly fourteen daily counts, oldest first.
+
+    Short histories are left-padded with zeros, matching the days
+    before a new game's release; longer histories keep only the
+    most recent fourteen days.  A missing or malformed daily_visits
+    field is treated as an all-zero history rather than crashing.
+    """
+    raw = game.get("daily_visits") or []
+    counts = list(raw) if isinstance(raw, (list, tuple)) else []
     return ([0] * (14 - len(counts)) + counts)[-14:]
 
 
